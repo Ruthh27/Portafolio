@@ -1,444 +1,306 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-    <link rel="icon" type="image/x-icon" href="img/favicon.ico">
-    <link rel="shortcut icon" type="image/x-icon" href="img/favicon.ico">
-
-    <title>Portafolio | Ruth Hernández</title>
-
-    <!-- Bootstrap -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-
-    <style>
-        :root {
-            --morado: #7A72BF;
-            --negro: #0b0b0d;
-            --blanco: #ffffff;
-            --gris: #cfcfcf;
-            --rosado: #ff9fc5;
-            --azul: #006f8f;
-        }
-
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            background: var(--negro);
-            color: var(--blanco);
-            font-family: Arial, Helvetica, sans-serif;
-            overflow-x: hidden;
-        }
-
-        .hero {
-            min-height: 100vh;
-            background: radial-gradient(circle at center, #15151a 0%, #09090b 70%);
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 40px 20px;
-            border-bottom: 2px solid var(--morado);
-        }
-
-        .nombre {
-            position: absolute;
-            top: 35px;
-            left: 50%;
-            transform: translateX(-50%);
-            font-size: 1rem;
-            letter-spacing: 3px;
-            font-weight: 600;
-            color: var(--blanco);
-            text-transform: uppercase;
-        }
-
-        .contenido-hero {
-            text-align: center;
-            width: 100%;
-            max-width: 1100px;
-        }
-
-        .titulo-portafolio {
-            font-size: clamp(3rem, 12vw, 9rem);
-            font-weight: 900;
-            text-transform: uppercase;
-            letter-spacing: -6px;
-            line-height: 0.9;
-            margin: 0;
-        }
-
-        .titulo-portafolio .morado {
-            color: var(--morado);
-        }
-
-        .titulo-portafolio .blanco {
-            color: var(--blanco);
-        }
-
-        .subtitulo {
-            margin-top: 80px;
-            font-size: 1.1rem;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            color: var(--blanco);
-        }
-
-        .botones {
-            margin-top: 35px;
-            display: flex;
-            gap: 15px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        .btn-custom {
-            border-radius: 40px;
-            padding: 12px 28px;
-            font-weight: bold;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            transition: 0.3s ease;
-        }
-
-        .btn-morado {
-            background: var(--morado);
-            color: var(--blanco);
-            border: 2px solid var(--morado);
-        }
-
-        .btn-morado:hover {
-            background: transparent;
-            color: var(--morado);
-            border: 2px solid var(--morado);
-        }
-
-        .btn-outline-light:hover {
-            color: var(--negro);
-        }
-
-        .iconos-programas {
-            position: absolute;
-            left: 8%;
-            top: 22%;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .icono-app {
-            background: #2b2b31;
-            color: var(--blanco);
-            width: 42px;
-            height: 42px;
-            display: grid;
-            place-items: center;
-            border-radius: 8px;
-            font-weight: bold;
-            font-size: 1rem;
-        }
-
-        .barra-colores {
-            position: absolute;
-            right: 35px;
-            top: 25px;
-            width: 28px;
-            height: 95px;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .barra-colores span {
-            flex: 1;
-        }
-
-        .barra-colores span:nth-child(1) {
-            background: var(--morado);
-        }
-
-        .barra-colores span:nth-child(2) {
-            background: var(--azul);
-        }
-
-        .barra-colores span:nth-child(3) {
-            background: var(--negro);
-            border: 1px solid #222;
-        }
-
-        .barra-colores span:nth-child(4) {
-            background: var(--rosado);
-        }
-
-        .decoracion {
-            position: absolute;
-            width: 130px;
-            height: 70px;
-            border-top: 2px solid var(--azul);
-            border-radius: 50%;
-            opacity: 0.8;
-            top: 28%;
-            left: 28%;
-        }
-
-        .seccion-pdf {
-            background: var(--negro);
-            padding: 30px 20px;
-        }
-
-        .titulo-pdf {
-            text-align: center;
-            margin-bottom: 20px;
-            color: var(--blanco);
-            font-weight: 700;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-        }
-
-        .pdf-container {
-            width: 100%;
-            height: 90vh;
-            border: 2px solid var(--morado);
-            border-radius: 18px;
-            overflow: hidden;
-            background: #111;
-            box-shadow: 0 0 35px rgba(122, 114, 191, 0.35);
-        }
-
-        .pdf-viewer {
-            width: 100%;
-            height: 100%;
-            border: none;
-        }
-
-        .footer {
-            background: #050506;
-            color: var(--gris);
-            text-align: center;
-            padding: 18px;
-            font-size: 0.9rem;
-            border-top: 1px solid #222;
-        }
-
-        @media (max-width: 768px) {
-            .titulo-portafolio {
-                letter-spacing: -2px;
-            }
-
-            .subtitulo {
-                margin-top: 45px;
-                font-size: 0.9rem;
-            }
-
-            .iconos-programas,
-            .decoracion {
-                display: none;
-            }
-
-            .barra-colores {
-                right: 18px;
-                top: 18px;
-            }
-
-            .pdf-container {
-                height: 80vh;
-            }
-        }
-
-        .seccion-animaciones {
-            background: #0b0b0d;
-            padding: 80px 20px;
-            border-bottom: 2px solid var(--morado);
-        }
-
-        .etiqueta-seccion {
-            color: var(--morado);
-            text-transform: uppercase;
-            letter-spacing: 4px;
-            font-size: 0.85rem;
-            font-weight: bold;
-            margin-bottom: 10px;
-        }
-
-        .titulo-seccion {
-            color: var(--blanco);
-            font-size: clamp(2.5rem, 6vw, 5rem);
-            font-weight: 900;
-            text-transform: uppercase;
-            letter-spacing: -2px;
-            margin-bottom: 15px;
-        }
-
-        .descripcion-seccion {
-            max-width: 700px;
-            margin: 0 auto;
-            color: var(--gris);
-            font-size: 1rem;
-        }
-
-        .card-animacion {
-            background: #121216;
-            border: 1px solid rgba(122, 114, 191, 0.35);
-            border-radius: 22px;
-            overflow: hidden;
-            height: 100%;
-            box-shadow: 0 0 25px rgba(122, 114, 191, 0.18);
-            transition: 0.3s ease;
-        }
-
-        .card-animacion:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 0 40px rgba(122, 114, 191, 0.35);
-        }
-
-        .video-animacion {
-            width: 100%;
-            height: 260px;
-            object-fit: cover;
-            background: #000;
-            border-bottom: 1px solid rgba(122, 114, 191, 0.35);
-        }
-
-        .contenido-animacion {
-            padding: 24px;
-        }
-
-        .contenido-animacion h3 {
-            color: var(--blanco);
-            font-size: 1.3rem;
-            font-weight: 800;
-            margin-bottom: 10px;
-        }
-
-        .contenido-animacion p {
-            color: var(--gris);
-            font-size: 0.95rem;
-            margin-bottom: 0;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ruth Hernández, diseñadora gráfica</title>
+<meta name="description" content="Portafolio de Ruth Hernández, diseñadora gráfica en San Miguel, El Salvador: branding, campañas, redes sociales, logotipos y menús.">
+<link rel="icon" href="img/favicon.ico">
+<meta property="og:title" content="Ruth Hernández, diseñadora gráfica">
+<meta property="og:description" content="Veinte proyectos ordenados por color. Gira la rueda.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ruthh27.github.io/Portafolio/img/cuates.jpg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Gabarito:wght@600;800&display=swap">
+<style>
+@property --c{syntax:'<color>';inherits:true;initial-value:#d01e4f}
+@property --i{syntax:'<color>';inherits:true;initial-value:#fff}
+:root{color-scheme:light;--k:#111;--gr:#efeeed;--x:max(4.5vw,18px);transition:--c .6s,--i .3s}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--k);font:400 17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+img,svg{display:block;max-width:100%}img{height:auto}a{color:inherit}h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
+h1,h2,h3,button,.go{font-family:Gabarito,Figtree,sans-serif}
+h2{font-weight:800;font-size:clamp(34px,5vw,60px);line-height:1.02;letter-spacing:-.015em;text-wrap:balance}
+button{font-size:16px;font-weight:600;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--k);outline-offset:3px;box-shadow:0 0 0 3px #fff}
+.go{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:99px;background:var(--k);color:#fff;text-decoration:none;font-weight:600}
+.go:hover{background:var(--c);color:var(--i)}
+.b{padding:clamp(64px,9vw,128px) var(--x)}
+.zo{border:0;padding:0;background:none;display:block;width:100%;cursor:zoom-in;text-align:left}
+.zo img{width:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after,:root{animation:none!important;transition:none!important}}
+</style>
 </head>
-
 <body>
 
-    <section class="hero">
+<style>
+#inicio{--R:clamp(290px,min(39vw,100svh - 250px),580px);position:relative;height:calc(var(--R) + 135px);overflow:clip}
+.top{position:absolute;inset:0 var(--x) auto;display:flex;justify-content:space-between;gap:24px;padding-top:22px;z-index:30;pointer-events:none}
+.top>*{pointer-events:auto}
+h1{font-weight:800;font-size:clamp(44px,5.4vw,84px);line-height:.92;letter-spacing:-.03em}
+.top div{width:min(23vw,290px)}
+.top nav{display:flex;gap:18px;margin-bottom:18px}
+.top nav a{font-weight:600;text-decoration:none;line-height:32px;border-bottom:2px solid transparent}.top nav a:hover{border-color:var(--c)}
+#rueda{position:absolute;left:50%;bottom:0;width:0;height:0;transition:transform .7s cubic-bezier(.2,.9,.25,1);touch-action:pan-y;cursor:grab;user-select:none}
+#rueda.d{transition:none;cursor:grabbing}
+.m{position:absolute;left:calc(var(--R)*-.2);bottom:calc(var(--R)*.36);width:calc(var(--R)*.4);height:calc(var(--R)*.655);padding:0;border:0;background:#fff;border-radius:7px;overflow:hidden;box-shadow:0 1px 0 #0003,0 3px 14px #0004;transform-origin:50% calc(100% + var(--R)*.36);transform:rotate(var(--a)) translateY(var(--y,0));transition:transform .45s cubic-bezier(.2,.9,.25,1);display:flex;flex-direction:column;text-align:left;cursor:inherit;animation:abre 1.1s cubic-bezier(.2,.9,.25,1) backwards}
+@keyframes abre{from{transform:rotate(0)}}
+.m:hover{--y:calc(var(--R)*-.025)}
+.m[aria-pressed=true]{--y:calc(var(--R)*-.05)}
+.m img{flex:1;min-height:0;height:0;width:100%;object-fit:cover;pointer-events:none}
+.m span{padding:6px 9px 7px;font-size:clamp(13px,calc(var(--R)*.03),16px);line-height:1.12;min-height:2.9em;display:flex;align-items:center}
+.hub{position:absolute;left:50%;bottom:-1px;width:calc(var(--R)*.78);aspect-ratio:2;transform:translateX(-50%);border-radius:999px 999px 0 0;background:var(--c);z-index:29;display:grid;place-items:end center;pointer-events:none}
+.hub svg{width:56%;fill:var(--i)}
+@media(max-width:860px){#inicio{--R:clamp(290px,60vw,440px);height:auto;padding-top:22px}.top{position:relative;inset:auto;padding:0 var(--x);flex-direction:column;gap:14px}.top div{width:auto;max-width:44ch}.top nav{margin:0 0 8px}.giro{position:relative;height:calc(var(--R) + 58px)}}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="ruth"><path d="M 447.3 201.9 C 447.3 198.5 446.4 195.9 444.6 194.1 C 442.8 192.2 440.3 191.4 437.1 191.7 C 431.2 191.7 425.4 192.6 419.7 194.4 C 414.0 196.2 408.4 198.6 403.1 201.6 C 397.7 204.5 392.6 207.8 387.9 211.4 C 383.1 215.1 378.7 218.8 374.5 222.4 C 370.4 226.6 366.2 230.7 361.9 234.9 C 357.6 239.0 353.3 243.0 348.9 246.9 C 340.1 255.0 331.8 263.6 324.0 272.9 C 316.2 282.2 308.7 291.5 301.3 300.7 C 300.6 301.5 299.3 303.2 297.3 305.9 C 301.7 305.6 305.8 305.4 309.8 305.1 C 313.6 304.9 317.4 304.6 321.1 304.4 C 327.7 304.4 334.7 303.4 342.1 301.3 C 349.6 299.2 357.0 296.5 364.3 293.0 C 371.6 289.6 378.5 285.8 385.0 281.5 C 391.4 277.2 397.1 272.9 402.0 268.5 C 406.1 264.9 410.8 260.4 416.1 255.2 C 421.3 249.9 426.2 244.3 430.9 238.3 C 435.5 232.4 439.4 226.3 442.6 220.0 C 445.8 213.8 447.3 207.8 447.3 201.9 M 441.1 173.0 C 449.4 174.2 455.9 177.9 460.7 184.2 C 465.5 190.4 467.2 197.8 466.0 206.3 C 465.0 214.4 462.8 221.9 459.2 228.8 C 455.7 235.8 451.6 242.4 446.8 248.6 C 442.0 254.8 436.8 260.8 431.1 266.5 C 425.3 272.2 419.7 277.7 414.0 282.8 C 407.9 288.4 401.5 293.4 394.6 297.6 C 387.8 301.9 380.6 305.7 373.1 309.1 L 372.3 309.5 C 366.2 312.4 359.8 314.9 352.9 316.8 C 346.1 318.8 339.5 320.3 333.2 321.4 C 326.8 322.5 321.0 323.3 315.8 323.8 C 310.5 324.3 306.6 324.6 303.9 324.9 L 300.2 324.9 C 300.2 336.8 302.2 347.0 306.1 355.3 C 310.0 363.6 315.1 372.3 321.5 381.6 C 325.6 386.7 331.0 390.3 337.7 392.2 C 344.5 394.2 351.0 395.1 357.3 395.1 C 365.4 395.1 372.9 393.4 380.0 390.0 C 387.1 386.6 393.6 382.1 399.4 376.7 C 405.3 371.2 410.6 365.1 415.3 358.5 C 420.1 352.0 424.3 345.4 427.9 338.8 C 429.2 337.1 430.3 335.4 431.2 333.7 C 432.2 332.0 433.3 330.2 434.5 328.5 C 436 325.9 438.2 324.4 441.1 324.1 C 444.8 323.4 447.7 324.6 449.9 327.8 C 451.1 329.5 451.7 331.2 451.7 332.9 C 451.7 334.6 451.2 336.3 450.3 338.1 C 445.1 346.8 439.5 355.7 433.4 364.8 C 427.3 373.8 420.5 382.0 412.9 389.3 C 405.4 396.6 397.0 402.6 387.7 407.2 C 378.4 411.9 368.1 414.2 356.6 414.2 C 348.8 414.2 340.6 412.8 332.1 410.1 C 323.5 407.5 316.5 403.3 310.8 397.7 C 306.2 392.3 302.2 387.2 299.0 382.3 C 295.7 377.5 292.9 372.5 290.7 367.3 C 288.5 362.2 286.9 356.8 285.8 351.2 C 284.7 345.6 283.9 339.4 283.4 332.6 C 283.2 331.6 283.0 330.7 283.0 329.8 C 283.0 329.0 282.9 328.1 282.7 327.1 L 281.6 327.1 C 277.7 332.7 273.8 338.3 269.9 343.9 C 266.0 349.5 261.9 355.3 257.8 361.1 C 253.6 366.7 249.8 372.6 246.3 378.7 C 242.7 384.8 239.5 391.0 236.6 397.3 C 234.9 401.0 233.1 404.5 231.3 407.8 C 229.4 411.1 227.5 414.4 225.6 417.8 C 222.7 422.7 219.5 425.1 216.1 425.1 C 214.8 425.1 213.3 424.7 211.3 423.7 C 206.2 421.0 205.3 416.1 208.7 409.0 C 219.0 389.5 229.2 370.1 239.3 350.7 C 249.4 331.3 260.0 312.1 271.0 293.0 C 274.1 287.9 277.1 282.7 279.9 277.5 C 282.7 272.2 285.6 266.9 288.5 261.6 C 296.8 246.9 305.0 232.4 313.2 218.0 C 321.4 203.6 329.6 189.1 337.9 174.5 C 339.6 172.0 341.0 169.6 342.0 167.2 C 344.9 162.8 348.3 161.3 352.2 162.8 C 356.8 164.5 358.5 167.8 357.3 172.6 C 356.8 174.4 356.3 175.9 355.7 177.2 C 355.1 178.6 354.4 180.0 353.7 181.4 C 347.8 193.1 341.8 204.7 335.7 216.2 C 329.6 227.7 323.0 239.0 316.0 250.2 C 315.2 251.2 314.9 252.7 314.9 254.6 C 315.8 253.4 316.8 252.4 317.6 251.5 C 318.5 250.7 319.4 249.7 320.4 248.8 C 328.2 241.0 336.0 233.3 344.0 225.7 C 351.9 218.1 359.9 210.7 367.9 203.4 C 375.3 197.0 383.1 191.4 391.5 186.6 C 400.0 181.7 409.0 177.9 418.8 175.2 C 422.5 174.0 426.1 173.2 429.8 172.8 C 433.4 172.5 437.2 172.5 441.1 173.0 "/><path d="M 593.4 325.6 C 597.3 328.1 598.6 331.6 597.4 336.2 C 592.5 345.7 587.5 355.2 582.4 364.6 C 577.3 374.0 572.0 383.3 566.6 392.6 C 564.0 397.9 560.6 402.8 556.6 407.0 C 552.6 411.3 548.2 415.4 543.6 419.3 C 542.4 420.0 541.3 420.8 540.5 421.7 C 539.6 422.5 538.6 423.2 537.4 423.7 C 531.3 427.6 524.9 429.5 518.3 429.5 C 511.3 429.5 504.9 427.3 499.3 423.0 C 493.7 418.6 489.9 412.3 488.0 404.3 C 487.5 402.8 487.2 401.4 487.0 399.9 C 486.9 398.4 486.6 396.7 486.1 394.8 C 484.7 396.2 483.4 397.6 482.3 399.0 C 481.2 400.3 480.0 401.6 478.8 402.8 C 476.4 405.5 473.5 408.3 470.2 411.1 C 466.9 413.9 463.4 416.4 459.8 418.6 C 456.1 420.8 452.3 422.6 448.3 424.1 C 444.2 425.5 440.4 426.2 436.7 426.2 C 431.1 426.2 426.1 424.7 421.5 421.7 C 417.0 418.6 413.7 414.7 411.5 409.8 C 409.5 405.6 408.4 401.3 408.0 396.8 C 407.6 392.3 408.2 387.9 409.6 383.8 C 411.4 378.7 413.2 373.6 415.1 368.6 C 417.1 363.6 419.2 358.7 421.4 353.8 C 426.2 342.1 432.3 329.9 439.7 317.2 C 447.0 304.5 454.2 292.9 461.2 282.4 C 463.2 280.2 465.4 279.1 467.8 279.1 C 469.1 279.1 470.4 279.5 471.9 280.2 C 475.5 282.7 476.7 286.1 475.5 290.5 C 475.0 291.2 474.7 291.9 474.4 292.5 C 474.2 293.1 473.8 293.8 473.3 294.5 C 467.7 305.2 462.1 315.9 456.5 326.3 C 450.9 336.8 445.4 347.6 440.0 358.5 C 437.8 362.9 435.8 367.4 434.0 371.9 C 432.2 376.4 430.3 381.0 428.3 385.6 C 426.4 390.5 426.1 395.4 427.6 400.3 C 429.5 405.1 432.6 407.6 436.7 407.6 C 441.9 407.6 447.3 405.3 453.2 400.8 C 459.1 396.3 465.0 390.4 471.1 383.2 C 477.2 376.1 483.4 367.9 489.6 358.9 C 495.8 349.9 501.7 340.9 507.2 331.8 C 512.7 322.8 517.6 314.3 522.0 306.2 C 526.4 298.2 530.0 291.6 533.0 286.5 C 534.2 284.5 535.6 282.6 537.2 280.8 C 538.8 279.0 540.8 278.0 543.2 278.0 C 544.0 278.0 544.6 278.1 545.2 278.2 C 545.8 278.3 546.5 278.5 547.2 278.8 C 548.9 279.3 550.4 280.3 551.5 281.9 C 552.6 283.5 553.0 285.2 552.7 287.2 C 552.7 288.6 552.5 290.2 552.0 291.8 C 551.5 293.4 551.0 294.8 550.5 296.0 C 547.9 301.6 545.1 307.1 542.3 312.6 C 539.5 318.1 536.6 323.7 533.7 329.3 C 530.3 336.3 526.8 343.5 523.1 350.7 C 519.4 357.9 515.9 365.1 512.5 372.5 C 511.3 375.4 510.2 378.4 509.2 381.4 C 508.2 384.5 507.2 387.6 506.3 390.8 C 505.8 391.7 505.5 392.7 505.5 393.7 L 505.5 397.0 C 506.0 401.1 507.4 404.5 509.7 407.0 C 512.1 409.6 514.9 410.9 518.3 410.9 C 523.0 410.9 527.7 408.9 532.4 404.8 C 537.2 400.8 541.6 396 545.8 390.4 C 549.9 384.8 553.6 379.0 556.9 373 C 560.2 367.0 562.9 362.2 564.8 358.5 C 567.7 353.4 570.1 349.0 571.9 345.2 C 573.8 341.4 576.0 337.1 578.7 332.2 C 579.2 331.2 579.7 330.4 580.2 329.6 C 580.7 328.9 581.2 328.2 581.6 327.4 C 583.6 325.5 586.0 324.5 589.0 324.5 C 590.4 324.5 591.9 324.9 593.4 325.6 "/><path d="M 711.9 166.4 C 712.4 163.7 712.5 161.1 712.3 158.4 C 712.0 155.7 711.1 152.9 709.4 150.0 C 707.9 151.2 706.4 152.2 705.0 153.1 C 703.5 153.9 702.2 155.0 700.9 156.2 C 699.0 157.9 696.9 160.2 694.7 163.1 C 690.3 169.5 685.9 175.8 681.6 182.2 C 677.2 188.5 672.9 194.8 668.7 201.2 C 666.5 204.6 664.5 208.1 662.7 211.6 C 660.9 215.2 659.0 218.8 657.0 222.4 C 654.3 228.0 651.7 233.8 649.0 239.6 C 646.3 245.5 643.6 251.2 640.9 256.8 C 640.9 257.3 640.9 257.7 640.7 258.1 C 640.6 258.5 640.4 259.0 640.2 259.7 C 648 256.6 655.9 251.5 663.8 244.6 C 671.7 237.6 679.0 229.8 685.6 221.1 C 692.2 212.5 697.8 203.3 702.4 193.7 C 707.0 184.1 710.2 175.0 711.9 166.4 M 729.5 149.2 C 730.7 153.1 731.3 156.9 731.1 160.6 C 731.0 164.2 730.6 168.0 729.9 171.9 C 728.6 178.0 727.0 183.9 725.1 189.5 C 723.1 195.1 720.5 200.6 717.0 205.9 C 713.1 212.5 709.2 218.6 705.3 224.2 C 701.4 229.9 697.3 235.2 693.1 240.3 C 688.8 245.5 684.2 250.4 679.2 255.2 C 674.2 259.9 668.7 264.6 662.9 269.3 C 664.8 269.7 666.1 270.0 666.5 270.0 C 667.8 270.2 669.0 270.3 670.4 270.2 C 671.7 270.1 673.0 270.2 674.2 270.7 C 676.7 271.2 678.6 272.3 679.9 274.0 C 681.2 275.7 681.8 277.7 681.6 279.9 C 681.6 284.0 680.1 286.5 677.3 287.4 C 674.5 288.2 671.5 288.6 668.4 288.6 L 649.3 288.6 C 643 288.6 636.7 288.5 630.3 288.3 C 626.9 288.0 624.3 289.5 622.6 292.7 C 622.1 294.1 621.7 295.2 621.2 296.0 L 598.1 334.8 L 598.1 335.1 C 593.2 344.4 588.6 354.0 584.2 364.0 C 579.8 374.0 577.6 384.5 577.6 395.5 C 577.6 397.9 578.3 400.0 579.6 401.7 C 581.0 403.4 582.6 404.8 584.6 405.9 C 586.5 407.0 588.7 407.8 591.0 408.3 C 593.3 408.8 595.4 409.0 597.4 409.0 C 600.8 409.0 604.4 408.2 608.2 406.5 C 612.0 404.8 615.6 402.7 619.2 400.3 C 622.7 397.8 626.0 395.1 629.0 392.2 C 632.1 389.3 634.6 386.6 636.5 384.2 C 650.4 366.8 663.5 349.3 675.7 331.5 C 676.7 329.8 678.1 328.2 680.1 326.7 C 681.8 325.0 683.7 324.1 685.9 324.1 C 688.1 324.1 690.1 324.9 691.8 326.3 C 693.5 327.6 694.5 329.2 694.9 331.3 C 695.3 333.4 695.0 335.4 694.0 337.3 C 693.0 339.3 692.2 340.6 691.4 341.3 C 685.3 350.4 679.2 359.2 672.9 367.7 C 666.7 376.2 660.2 384.8 653.4 393.3 C 650.4 397.0 646.8 400.9 642.6 405.0 C 638.3 409.2 633.7 412.9 628.7 416.2 C 623.7 419.5 618.5 422.2 613.1 424.4 C 607.7 426.6 602.5 427.7 597.4 427.7 C 587.9 427.7 579.3 425.0 571.6 419.7 C 563.9 414.3 559.7 406.5 559.0 396.2 C 558.5 392.3 558.5 388.5 559.1 384.7 C 559.8 380.9 560.5 377.2 561.5 373.6 C 564.4 362.6 568.4 352.1 573.4 342.1 C 578.4 332.1 583.7 322.3 589.3 312.8 L 590.4 310.6 L 602.9 287.2 L 593.7 287.6 L 591.5 287.6 C 585.4 286.8 582.4 283.8 582.4 278.4 C 582.1 275.7 582.9 273.5 584.6 271.8 C 586.3 270.1 588.5 269.1 591.2 268.9 C 593.6 268.6 596.0 268.6 598.3 268.7 C 600.6 268.8 602.9 268.9 605.1 268.9 L 607.4 268.9 C 608.3 268.9 609.1 269.0 609.8 269.3 C 612.5 269.5 614.3 268.4 615.3 266.0 C 618.7 259.1 622.1 252.4 625.6 245.8 C 629.0 239.2 632.1 232.4 635.1 225.3 C 637.5 219.7 641.5 211.7 647.0 201.4 C 652.5 191.0 658.7 180.6 665.8 170.3 C 672.9 159.9 680.3 150.9 688.1 143.2 C 695.9 135.5 703.4 131.7 710.5 131.7 C 719.7 131.7 726.1 137.5 729.5 149.2 "/><path d="M 733.1 256.4 C 732.9 257.2 732.5 258.3 732.1 259.7 C 732.8 259.3 733.3 259.0 733.7 259.0 C 734.1 259.0 734.5 258.9 735.0 258.6 C 738.1 256.7 741.3 254.7 744.5 252.8 C 747.7 250.8 750.7 248.6 753.6 246.2 C 759.0 242.1 764.4 236.9 769.7 230.6 C 775.1 224.4 780.0 217.7 784.6 210.5 C 789.1 203.3 793.0 195.9 796.5 188.4 C 799.9 180.8 802.3 173.6 803.8 166.8 C 804.3 164.1 804.4 161.4 804.3 158.6 C 804.2 155.8 803.2 152.9 801.2 150.0 C 800.0 150.9 798.8 151.8 797.6 152.5 C 796.3 153.2 795.1 154.1 793.9 155.1 C 791.0 157.5 788.9 159.8 787.7 162.0 C 782.8 168.6 778.1 175.2 773.6 181.8 C 769.1 188.4 764.6 195.1 760.2 201.9 C 758.0 205.1 756.1 208.3 754.4 211.6 C 752.7 214.9 751.0 218.3 749.2 221.7 C 746.6 227.5 743.9 233.4 741.2 239.2 C 738.5 245.1 735.8 250.8 733.1 256.4 M 852.1 311.0 C 855.7 313.7 856.7 317.3 855.0 322.0 C 854.8 322.4 854.5 322.9 854.3 323.4 C 854.0 323.9 853.7 324.4 853.2 324.9 C 846.1 335.1 839.0 345.4 831.8 355.8 C 824.6 366.2 817.3 376.5 810 386.7 C 807.6 390.1 804.6 393.8 801.2 397.7 C 797.8 401.6 794.1 405.2 790.2 408.5 C 786.3 411.8 782.2 414.5 777.8 416.7 C 773.4 418.9 768.8 420.0 763.9 420.0 C 757.3 420.0 751.8 417.7 747.4 413.1 C 743.0 408.4 741.1 402.2 741.6 394.4 C 741.8 389.0 743.2 383.7 745.6 378.3 C 748.3 372.7 751.0 367.2 753.8 361.8 C 756.6 356.5 759.5 351.1 762.4 345.7 C 764.9 341.3 767.4 337.1 769.9 332.9 C 772.5 328.8 774.9 324.5 777.1 320.1 C 780.0 314.5 782.4 308.5 784.4 302.2 C 785.6 296.8 783.8 294.1 778.9 294.1 C 777.2 294.1 775.1 294.6 772.7 295.4 C 770.2 296.3 768.3 297.1 766.8 297.8 C 757.3 301.7 748.1 306.9 739.2 313.4 C 730.3 319.8 721.9 327.0 713.9 334.8 C 706.0 342.6 698.6 350.7 691.8 359.3 C 685.0 367.8 678.7 376.4 673.1 384.9 C 670.4 389.0 667.7 393.2 664.9 397.3 C 662.1 401.5 659.7 406 657.8 410.9 C 657.3 412.1 656.7 413.1 655.9 414.0 C 655.2 414.8 654.5 415.8 653.7 416.7 C 651.8 418.7 649.7 419.7 647.5 419.7 C 646.3 419.7 645.0 419.3 643.5 418.6 C 639.3 416.9 637.5 413.9 638.0 409.8 C 638.5 406.6 639.2 404.1 640.2 402.1 C 642.9 396.7 645.5 391.5 648.1 386.4 C 650.6 381.2 653.3 376.0 655.9 370.6 C 658.9 364.3 661.8 357.9 664.7 351.6 C 667.6 345.3 670.7 338.9 673.9 332.6 C 675.1 330.1 676.2 327.8 677.3 325.4 C 678.4 323.1 679.6 320.9 680.8 318.7 L 681.9 316.5 C 682.2 316.0 682.4 315.4 682.6 314.8 C 682.9 314.2 683.1 313.7 683.4 313.2 C 683.6 312.7 684.0 312.2 684.5 311.7 L 684.5 311.3 L 707.2 266.0 C 712.0 256.9 716.6 248.0 720.9 239.1 C 725.2 230.2 729.2 221.1 733.1 211.8 C 735.1 207.2 737.8 201.9 741.4 195.9 C 744.9 189.9 748.7 183.9 752.7 178.0 C 756.8 172.0 760.8 166.2 765.0 160.6 C 769.1 155.0 772.8 150.3 776.0 146.7 C 779.1 143.2 783.0 139.9 787.7 136.6 C 792.3 133.3 797.2 131.7 802.3 131.7 C 809.6 131.7 815.1 135.3 818.8 142.6 C 822.9 151.4 823.9 160.9 821.7 171.2 C 820 180.7 816.6 190.6 811.6 200.8 C 806.6 211.1 800.6 220.9 793.5 230.5 C 786.5 240.0 778.6 248.7 770.1 256.6 C 761.6 264.6 752.8 270.7 743.8 275.1 C 740.3 276.8 736.8 278.5 733.1 280.2 C 729.5 281.9 726.0 283.7 722.5 285.4 C 718.6 287.1 715.8 289.9 714.1 293.8 C 712.4 297.7 710.6 301.5 708.8 305.1 C 707.0 308.8 705.2 312.6 703.5 316.5 C 703.3 317.0 703.1 317.3 703.1 317.6 C 703.1 317.8 703.0 318.1 702.8 318.3 L 703.5 319.0 C 704.7 318.1 705.8 317.1 706.6 316.3 C 707.5 315.4 708.5 314.5 709.7 313.5 C 713.4 310.1 718.1 306.2 723.8 301.8 C 729.5 297.4 735.6 293.3 741.9 289.4 C 748.3 285.5 754.7 282.2 761.3 279.5 C 767.9 276.8 773.9 275.5 779.3 275.5 C 781.2 275.5 782.7 275.6 783.7 275.8 C 789.7 277.1 794.7 280.0 798.5 284.6 C 802.2 289.3 803.9 294.8 803.4 301.1 C 803.2 304.5 802.6 307.8 801.6 311.0 C 800.6 314.1 799.4 317.2 797.9 320.1 C 796.5 323.5 794.9 326.7 793.2 329.6 C 791.5 332.6 789.7 335.6 788.0 338.8 C 784.4 345.4 780.7 352.0 776.9 358.5 C 773.1 365.1 769.4 371.8 765.7 378.7 C 764.5 381.1 763.3 383.9 762.1 387.1 C 760.8 390.3 760.2 393.2 760.2 395.9 C 760.2 398.3 760.8 400.0 762.1 401.0 C 763.3 402.0 764.9 401.9 766.8 400.6 C 769.3 399.4 771.6 398.2 774.0 397.0 C 776.3 395.8 778.4 394.2 780.4 392.2 C 783.3 389.5 786.0 386.7 788.6 383.8 C 791.2 380.9 793.5 377.8 795.7 374.6 C 800.4 368.3 804.8 362.0 809.1 355.6 C 813.4 349.3 817.7 342.9 822.1 336.6 C 824.5 332.9 827.0 329.3 829.6 325.6 C 832.1 322.0 834.8 318.4 837.4 315 C 837.9 314.3 838.5 313.6 839.1 313.0 C 839.7 312.4 840.2 311.8 840.7 311.3 C 842.7 309.9 844.6 309.1 846.6 309.1 C 848.5 309.1 850.4 309.8 852.1 311.0 "/></g></defs></svg>
+<section id="inicio">
+<div class="top"><h1>Ruth<br>Hernández</h1><div><nav aria-label="Principal"><a href="#logos">Logos</a><a href="#ruthh">Sobre mí</a><a href="#contacto">Contacto</a></nav><p>Diseñadora gráfica en San Miguel, El Salvador. Aquí hay veinte proyectos míos, ordenados por color. Gira la rueda o toca uno.</p></div></div>
+<div class="giro"><div id="rueda" role="group" aria-label="Proyectos por color"></div>
+<div class="hub"><svg viewBox="203 125 656 330" aria-hidden="true"><use href="#ruth"/></svg></div></div>
+</section>
 
-        <div class="nombre">
-            Ruth Hernández
-        </div>
+<style>
+#obra{background:var(--c);color:var(--i);padding:clamp(20px,3vw,40px) var(--x) clamp(40px,6vw,88px);position:relative;z-index:31;overflow:clip}
+#obra :focus-visible{outline-color:var(--i);box-shadow:none}
+.ob{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,5vw,80px);max-width:1320px;margin:auto;align-items:end}
+.ob h2{font-size:clamp(44px,7.6vw,112px);line-height:.92;letter-spacing:-.03em;overflow-wrap:break-word}
+.tt{align-self:start}
+.tt p{font-size:19px;margin-top:14px}
+#od{max-width:48ch;font-size:17px}
+.ls{margin-top:24px;border-top:2px solid}.ls li{border-bottom:1px solid}.ls button{display:block;width:100%;min-height:44px;padding:8px 0;border:0;background:none;text-align:left;font:600 17px/1.4 Figtree,sans-serif;transition:padding .2s}.ls button:hover,.ls button[aria-pressed=true]{padding-left:14px}
+.ob>div:first-child{display:flex;flex-direction:column;justify-content:space-between;gap:36px;height:100%}
+.nx{display:flex;gap:10px}.nx button{min-height:48px;padding:0 22px;border:2px solid;border-radius:99px;background:none}
+.nx button:hover{background:var(--i);color:var(--c);border-color:var(--i)}
+#obra .mesa{border-radius:4px}
+.mesa{position:relative;aspect-ratio:1;background:var(--gr)}
+.pz{position:absolute;padding:0;border:0;background:none;display:block;translate:calc(var(--u,0)*var(--k)*1px + var(--dx,0px)) calc(var(--v,0)*var(--k)*1px + var(--dy,0px));transition:translate .35s cubic-bezier(.2,.8,.3,1),scale .25s,opacity .25s}
+.pz img{width:100%;height:auto;pointer-events:none}
+#oz .pz{cursor:grab;touch-action:pan-y;user-select:none}
+#oz .pz:hover{scale:1.03}
+#oz .pz.ag{cursor:grabbing;scale:1.06;transition:scale .2s}
+#oz .pz:focus-visible{outline-color:#111}
+#oz:not(.va) .pz{visibility:hidden}
+#oz.va .pz{animation:cae .75s cubic-bezier(.16,1.1,.4,1) backwards;animation-delay:calc(var(--n)*75ms)}
+@keyframes cae{from{transform:translate(var(--ix),var(--iy)) rotate(var(--ir)) scale(1.25);opacity:0}}
+#oz.fo2 .pz{opacity:.16}#oz.fo2 .pz.si{opacity:1;scale:1.05}
+.tl img{width:97%;margin:1.5%;box-shadow:0 2px 10px #0003}
+.pi{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:60px;font-size:16px}
+.pi button{min-height:44px;padding:0 20px;border:2px solid;border-radius:99px;background:none;flex:none}
+.pi button:hover{background:var(--i);color:var(--c)}
+@media(max-width:700px){.ob{grid-template-columns:minmax(0,1fr)}.ob>div:first-child{display:contents}.tt{display:contents}#om{margin:-8px 0 6px}.ob>.me{order:1}#od,.ls{order:2;margin-top:0}.nx{order:3}.ob{gap:16px}}
+</style>
+<section id="obra"><div class="ob">
+<div><div class="tt"><h2 id="ot" aria-live="polite"></h2><p id="om"></p><p id="od"></p><ul class="ls" id="op"></ul></div>
+<div class="nx"><button id="pv">Anterior</button><button id="sg">Siguiente color</button></div></div>
+<div class="me"><div class="mesa" id="oz" role="group" aria-label="Piezas del proyecto"></div><div class="pi"><p>Arrastra las piezas o toca una para verla de cerca.</p><button id="ac" hidden>Acomodar</button></div></div>
+</div></section>
 
-        <div class="barra-colores">
-            <span></span>
-            <span></span>
-            <span></span>
-            <span></span>
-        </div>
+<style>
+.hh{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px 48px;align-items:end;margin-bottom:clamp(32px,4vw,56px)}
+.hh p{max-width:44ch}
+.v{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;margin-inline:calc(var(--x)*-1)}
+.v .mesa{overflow:hidden}
+.v .pz{transition:translate .6s cubic-bezier(.2,.8,.3,1),scale .6s;translate:0 0}
+.v .zo:hover .pz,.v .zo:focus-visible .pz,.v .ab .pz{translate:var(--ex) var(--ey);scale:1.07}
+.v figure,.fo{margin:0}figcaption{padding:10px 14px 18px;font-size:16px;line-height:1.35}figcaption b{display:block;font:600 18px/1.3 Gabarito,sans-serif}
+.fo{background:#7d0f14;color:#fff;margin-inline:calc(var(--x)*-1);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);align-items:center}
+.fo figcaption{padding:24px var(--x)}.fo .go{margin-top:16px;background:#fff;color:#111}
+#val{padding-bottom:0}
+@media(max-width:760px){.hh{grid-template-columns:minmax(0,1fr)}.v{grid-template-columns:1fr 1fr}.fo{grid-template-columns:minmax(0,1fr)}.fo .zo{order:-1}}
+</style>
+<section class="b" id="val">
+<div class="hh"><h2>Cinco San Valentines para cuatro marcas</h2><p>La misma fecha, resuelta distinto para una cafetería, un restaurante de sushi, uno mexicano y un gastrobar.</p></div>
+<div class="v" id="vv"></div>
+<figure class="fo"><figcaption><b>Better Together</b>Fontana Gastrobar, 2026<br><a class="go" href="https://1drv.ms/b/c/ba1eb9533adb166f/IQB1Kzqg-MRcSb_ihR7JA09YAfogHix77peueSwgIPK8MPY?e=W24dKV">Abrir el inserto</a></figcaption><button class="zo" data-z="fontana" data-t="Better Together, Fontana Gastrobar"><img src="img/fontana.jpg" loading="lazy" alt="Inserto de San Valentín de Fontana Gastrobar, con cocteles y platillos sobre manteles rojos"></button></figure>
+</section>
 
-        <div class="iconos-programas">
-            <div class="icono-app">Ai</div>
-            <div class="icono-app">Ps</div>
-        </div>
+<style>
+.t7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-inline:calc(var(--x)*-1)}
+.t7 button{position:relative;transition:transform .3s}.t7 img{aspect-ratio:.739;object-fit:cover}
+.t7 button:hover{transform:translateY(-14px)}
+.t7 span{display:block;padding:10px 12px;font-size:16px;line-height:1.3;color:var(--k)}
+.mn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,36px);margin-top:clamp(36px,5vw,72px)}
+.mn img{aspect-ratio:1;object-fit:cover;background:var(--gr)}
+.mn h3{font-weight:600;font-size:24px;margin:16px 0 10px}
+@media(max-width:760px){.t7{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}.t7 button{flex:0 0 46vw;scroll-snap-align:start}.t7 button:hover{transform:none}.mn{grid-template-columns:1fr 1fr}.mn>:first-child{grid-column:1/-1}}
+</style>
+<section class="b" id="tar">
+<div class="hh"><h2>Una marca, siete campañas</h2><p>De 2024 a 2026 trabajé las temporadas de Tartaleta bistro &amp; café. Cada una tiene su propio rótulo y su propia paleta; el logo es lo único que no cambia.</p></div>
+<div class="t7" id="t7" tabindex="0" aria-label="Campañas de Tartaleta"></div>
+<div class="mn">
+<div><button class="zo" data-z="tartaleta" data-t="Tartaleta, redes sociales"><img src="img/tartaleta.jpg" loading="lazy" alt="Publicaciones para redes de Tartaleta: ensaladas, sándwiches, café y postres"></button><h3>Redes sociales</h3></div>
+<div><button class="zo" data-z="menu" data-t="Menú principal, Tartaleta"><img src="img/menu.jpg" loading="lazy" alt="Menú de Tartaleta con portada celeste"></button><h3>Menú principal</h3><a class="go" href="https://1drv.ms/b/c/ba1eb9533adb166f/IQB_npRv2dL4TZ5kMTh2KGYSAb0jsaa62uSBtYDZVL0TK1M?e=Rfkuyw">Abrir</a></div>
+<div><button class="zo" data-z="postres" data-t="Menú de postres, Tartaleta"><img src="img/postres.jpg" loading="lazy" alt="Menú de postres de Tartaleta con portada rosada"></button><h3>Menú de postres</h3><a class="go" href="https://1drv.ms/b/c/ba1eb9533adb166f/IQCDpyhxDEMoQYw-wMah4JRcAV2gwawmOxCe9hrWRLTGdvQ?e=rS0dgy">Abrir</a></div>
+</div></section>
 
-        <div class="decoracion"></div>
+<style>
+#logos{background:var(--gr)}
+#lg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(32px,5vw,72px) clamp(24px,3.6vw,56px);align-items:center;justify-items:center}
+#lg img{max-height:150px;width:auto}
+#merch{background:var(--gr);padding-top:0}
+#merch .hh{margin-bottom:12px}
+@media(max-width:900px){#lg{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:460px){#lg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="b" id="logos"><div class="hh"><h2>Doce logotipos</h2><p>Cada uno responde a la visión de su cliente: fresas con crema, construcción, un taller mecánico, una iglesia.</p></div><ul id="lg"></ul></section>
+<section class="b" id="merch"><div class="hh"><h2>Merch</h2><p>Diseños para tazas, camisas y pósteres.</p></div><button class="zo" data-z="merch" data-t="Diseños para merch"><img src="img/merch.jpg" loading="lazy" alt="Diseños para tazas y camisetas negras inspirados en artistas de pop y K-pop"></button></section>
 
-        <div class="contenido-hero">
-            <h1 class="titulo-portafolio">
-                <span class="morado">Por</span><span class="blanco">ta</span><span class="morado">folio</span>
-            </h1>
+<style>
+#ruthh{background:var(--c);color:var(--i);padding-bottom:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:0 clamp(28px,6vw,96px)}
+#ruthh>img{align-self:end;width:100%;max-width:520px}
+#ruthh h2{font-size:clamp(56px,9vw,132px)}
+.ti{padding-bottom:clamp(48px,7vw,96px)}
+.ti>p{max-width:60ch;margin-top:20px;font-size:18px}
+.cv{display:grid;grid-template-columns:1fr 1fr;gap:32px 40px;margin-top:44px}
+.cv h3{font-weight:600;font-size:22px;border-bottom:2px solid;padding-bottom:8px;margin-bottom:10px}
+.cv li{padding:4px 0;line-height:1.4}.cv b{display:block}
+@media(max-width:760px){#ruthh{grid-template-columns:minmax(0,1fr)}#ruthh>img{order:2;max-width:330px;margin:auto}.ti{padding-bottom:36px}}
+@media(max-width:460px){.cv{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="b" id="ruthh"><img src="img/ruth.webp" width="467" height="624" loading="lazy" alt="Ruth Hernández sonriendo, con lentes y brazos cruzados">
+<div class="ti"><h2>¡Hola!</h2>
+<p>Tengo más de seis años de experiencia en marketing y diseño. Hoy trabajo como freelancer y sigo formándome en la Licenciatura en Diseño Gráfico y Multimedia.</p>
+<p>Soy alegre, creativa y siempre estoy aprendiendo. Toco varios instrumentos que aprendí por mi cuenta, y de ahí viene mucho de mi sensibilidad para diseñar. Me gusta hacer cosas chivas que conecten con las personas.</p>
+<div class="cv"><div><h3>Experiencia desde 2020</h3><ul><li><b>Color Servicios Gráficos</b>Diseñadora y atención al cliente</li><li><b>Grupo Lorena</b>Diseñadora gráfica</li><li><b>Universidad de Oriente</b>Instructora</li><li><b>Freelancer</b>Diseñadora</li></ul></div>
+<div><h3>Estudios</h3><ul><li><b>Licenciatura en Diseño Gráfico y Multimedia</b>Universidad de Oriente, desde 2023</li><li><b>Técnico en Diseño Gráfico</b>Universidad de Oriente, 2018 a 2019</li></ul></div>
+<div><h3>Lo que más uso</h3><ul><li>Photoshop, Illustrator, Animate, InDesign</li><li>También Lightroom, Figma, Canva, Premiere Pro y After Effects</li></ul></div>
+<div><h3>En equipo</h3><ul><li>Responsable, organizada, solidaria y buena para trabajar en grupo</li></ul></div></div></div>
+</section>
 
-            <p class="subtitulo">
-                Graphic Designer
-            </p>
+<style>
+#contacto{background:var(--k);color:#fff}
+#contacto h2{font-size:clamp(44px,8vw,116px);letter-spacing:-.03em;margin-bottom:clamp(32px,5vw,64px)}
+#contacto :focus-visible{outline-color:#fff;box-shadow:none}
+.ct{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 40px}
+.ct a{font:600 clamp(20px,2.3vw,30px)/1.3 Gabarito,sans-serif;display:inline-block;padding:6px 0;overflow-wrap:anywhere}
+.ct button{border:0;background:#fff;color:#111;border-radius:99px;min-height:44px;padding:0 18px;margin-top:8px;display:block}
+.fi{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-top:clamp(48px,7vw,96px)}
+.fi a{line-height:44px}.fi span{line-height:44px}
+@media(max-width:760px){.ct{grid-template-columns:minmax(0,1fr)}}
+dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:var(--gr);color:#111}
+dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}dialog [hidden]{display:none}
+dialog[open] img{animation:zo .35s cubic-bezier(.2,.9,.3,1)}@keyframes zo{from{transform:scale(.85);opacity:0}}
+dialog div{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px var(--x);font:600 20px Gabarito,sans-serif}
+dialog button{min-height:44px;padding:0 20px;border:2px solid;border-radius:99px;background:none}
+dialog img{width:100%;height:100%;object-fit:contain;padding:0 12px 16px}
+</style>
+<section class="b" id="contacto"><h2>Escríbeme</h2>
+<div class="ct"><div>WhatsApp<br><a href="https://wa.me/50375624040">+503 7562-4040</a></div><div>Correo<br><a href="mailto:ruthh7953@gmail.com">ruthh7953@gmail.com</a><button id="cp" aria-live="polite">Copiar correo</button></div><div>Instagram<br><a href="https://www.instagram.com/ruth_hdz13/">@ruth_hdz13</a></div></div>
+<div class="fi"><span>San Miguel, El Salvador</span><a href="#inicio">Volver a la rueda</a></div></section>
+<dialog id="dg" aria-labelledby="zt"><div><span id="zt"></span><button id="zc">Cerrar</button></div><img id="zi" alt=""><div id="zn"><button id="za">Anterior</button><button id="zs">Siguiente</button></div></dialog>
 
-            <div class="botones">
-                <a href="#portafolio" class="btn btn-custom btn-morado">
-                    <i class="fa-solid fa-eye"></i>
-                    Ver portafolio
-                </a>
-
-                <a href="#animaciones" class="btn btn-custom btn-outline-light">
-                    <i class="fa-solid fa-play"></i>
-                    Ver animaciones
-                </a>
-
-                <a href="PORTAFOLIO RUTH 2026.pdf" class="btn btn-custom btn-outline-light" download>
-                    <i class="fa-solid fa-download"></i>
-                    Descargar PDF
-                </a>
-            </div>
-        </div>
-
-    </section>
-
-    <section class="seccion-animaciones" id="animaciones">
-        <div class="container">
-            <div class="text-center mb-5">
-                <h2 class="titulo-seccion">
-                    Animaciones
-                </h2>
-                <p class="descripcion-seccion">
-                    Una selección de piezas animadas, motion graphics y contenido audiovisual.
-                </p>
-            </div>
-
-            <div class="row g-4" id="contenedor-animaciones">
-                <!-- Aquí se cargarán las animaciones desde el archivo JSON -->
-            </div>
-        </div>
-    </section>
-
-    <section class="seccion-pdf" id="portafolio">
-        <h2 class="titulo-pdf">
-            Portafolio completo
-        </h2>
-
-        <div class="pdf-container">
-            <iframe class="pdf-viewer" src="PORTAFOLIO RUTH 2026.pdf" title="Portafolio Ruth Hernández">
-            </iframe>
-        </div>
-    </section>
-
-    <footer class="footer">
-        © 2026 | Portafolio digital de Ruth Noemí Hernández Rivas
-    </footer>
-
-    <script>
-        fetch('animaciones.json')
-            .then(response => response.json())
-            .then(animaciones => {
-                const contenedor = document.getElementById('contenedor-animaciones');
-
-                animaciones.forEach(animacion => {
-                    const columna = document.createElement('div');
-                    columna.className = 'col-12 col-md-6 col-lg-4';
-
-                    columna.innerHTML = `
-          <div class="card-animacion">
-            <video class="video-animacion" controls muted>
-              <source src="${animacion.video}" type="video/mp4">
-              Tu navegador no soporta videos.
-            </video>
-
-            <div class="contenido-animacion">
-              <h3>${animacion.titulo}</h3>
-              <p>${animacion.descripcion}</p>
-            </div>
-          </div>
-        `;
-
-                    contenedor.appendChild(columna);
-                });
-            })
-            .catch(error => {
-                console.error('Error al cargar las animaciones:', error);
-            });
-    </script>
+<script>
+{
+const $=i=>document.getElementById(i),E=s=>s.replace('&','&amp;');
+// clave, nombre, marca y fecha, color, piezas, descripción. El orden sigue el círculo cromático.
+const P=[
+['cuates','Celebrando entre cuates','Don Beto, San Valentín 2024','#d01e4f',['Insertos de menú']],
+['amore','That’s Amore','Tartaleta, San Valentín 2025','#40161e',['Afiches','Roll up','Tarjeta','Instagram']],
+['letters','Love Letters','Tartaleta, San Valentín 2026','#823832',['Afiches','Sobre y tarjeta','Roll up','Bolsa de tela','Instagram']],
+['cookie','Cookie Caramel Season','Tartaleta, otoño 2025','#512c23',['Inserto de menú','Afiche','Roll up','Instagram']],
+['tartaleta','Tartaleta en redes','Tartaleta, redes sociales','#a06a5b',['Publicaciones','Promociones']],
+['leslys','Lesly’s','Branding, trabajo freelancer','#ed6c14',['Logotipo','Polos y gorras','Delantal','Empaque'],'Un rebranding para darle a la marca una imagen más fresca.'],
+['chidos','Los Chi2','Don Beto, 2024','#eba91f',['Insertos de menú','Rótulo de campaña']],
+['magicos','Momentos mágicos','Tartaleta, Navidad 2025','#65795f',['Inserto de menú','Afiche','Roll up','Delantal','Instagram']],
+['tropifresh','Tropifresh','Branding, trabajo freelancer','#007530',['Logotipo','Camisetas y gorras','Delantal','Vasos','Hablador de mesa'],'Una marca de jugos creada desde cero como hermana de Lesly’s.'],
+['urso','URSO','Agencia de publicidad, proyecto grupal','#43696c',['Logotipo','Tazas','Papelería','Paleta de color','Instagram'],'Una agencia inspirada en la fuerza y determinación del oso, creada para conectar marcas con sus audiencias.'],
+['papa','Ideal para papá','Tartaleta, Día del Padre 2024','#6c8f99',['Afiche','Inserto de menú','Instagram']],
+['labclinic','Lab-Clinic','Redes sociales, proyecto grupal','#247391',['Publicaciones','Portada','Promociones']],
+['healthy','Live Healthy','Tartaleta, 2026','#577690',['Inserto de menú','Roll up','Afiche','Rótulo de mesa','Instagram']],
+['mamma','Mamma Mia!','Tartaleta, Día de la Madre 2026','#1d5780',['Inserto de menú','Afiche','Roll up','Rótulo de mesa','Empaque de café','Instagram']],
+['estrella','Cliente Estrella','Redes sociales, proyecto laboral','#131c2c',['Publicaciones','Contenido con mascota']],
+['koi','KOI en redes','KOI, redes sociales','#000000',['Publicaciones','Promociones']],
+['roll','Love & Roll','KOI, San Valentín 2026','#000000',['Inserto de menú']],
+['dad','Celebrate Dad with Love','KOI, Día del Padre 2024','#000000',['Inserto de menú','Afiche']],
+['azan','Azán Costa Rica','Branding, proyecto grupal','#35207a',['Valla','Vehículo','Brochure','Roll up','Cordón','Paleta de color'],'Une los dos negocios de una persona sorda: bienes raíces y una escuela de lenguaje de señas. El nombre evoca “saber escuchar la voz de Dios” en hebreo.'],
+['pegaso','Pegaso','Agencia de publicidad, proyecto personal','#56399a',['Publicaciones','Presentación del equipo'],'Marketing y publicidad para impulsar marcas y emprendimientos con ideas frescas.']];
+// Piezas sueltas de cada mockup: izquierda %, arriba %, ancho %, ancho px, alto px, renglón de la lista al que pertenece.
+const Z={
+papa:[[-0.03,57.44,92.55,1335,589,1],[5.51,2.7,59.9,864,883,0],[61.11,1.94,35.98,519,873,2]],
+amore:[[-0.03,2.98,54.7,789,911,0],[33.1,2.77,40.07,578,626,0],[65.13,4.15,33.48,483,810,3],[11.2,48.93,38.61,557,703,1],[39.13,59.24,52.34,755,529,2]],
+cookie:[[-0.03,2.84,100.03,1443,1400,0],[2.25,2.01,55.11,795,697,0],[2.18,44.78,53.59,773,792,1],[45.37,43.04,42.91,619,778,2],[-0.03,46.51,98.37,1419,760,3]],
+magicos:[[-0.03,1.73,70.78,1021,1416,0],[66.79,1.73,32.86,474,800,4],[2.95,40.42,46.66,673,690,1],[43.92,42.77,42.15,608,767,2],[70.61,53.7,29.39,424,665,3]],
+healthy:[[-0.03,1.18,69.81,1007,1067,0],[5.51,49.41,27.11,391,703,3],[67.07,2.7,31.2,450,761,4],[37.75,41.31,45.62,658,825,1],[62.36,56.68,35.7,515,572,2]],
+letters:[[2.25,1.94,35.01,505,723,0],[66.03,3.46,30.71,443,749,4],[37.68,5.33,28.63,413,537,1],[52.93,56.47,47.07,679,625,3],[34.9,52.73,37.09,535,672,2],[3.64,59.52,29.81,430,485,0]],
+mamma:[[-0.03,0.14,65.86,950,1407,0],[62.63,2.42,33.55,484,833,5],[43.64,37.72,46.03,664,834,2],[5.37,25.95,40.97,591,660,1],[65.55,59.17,29.67,428,586,4],[12.79,65.4,20.17,291,496,3]],
+dad:[[16.26,0.14,81.32,1173,849,0],[1.14,2.15,54.0,779,688,0],[6.69,43.53,42.63,615,812,1],[42.39,39.93,49.84,719,854,1]],
+roll:[[-0.03,1.66,80.9,1167,1355,0],[14.8,49.76,78.75,1136,722,0]],
+cuates:[[-0.03,20.42,97.19,1402,1146,0],[3.29,2.63,59.41,857,744,0]],
+chidos:[[-0.03,20.42,95.18,1373,1144,0],[0.59,1.25,60.8,877,767,0]],
+leslys:[[3.08,4.15,35.84,517,726,1],[48.91,39.58,47.9,691,866,2],[69.15,12.66,30.85,445,457,1],[37.19,25.33,31.2,450,450,1],[3.99,57.16,27.45,396,557,1],[27.42,60.28,23.92,345,482,1],[42.11,2.42,31.33,452,307,3]],
+tropifresh:[[3.71,2.98,43.88,633,782,2],[46.2,0.14,52.55,758,764,1],[8.28,56.89,29.67,428,559,4],[32.27,53.01,33.69,486,563,3],[65.48,58.13,27.38,395,259,1],[65.48,75.71,27.38,395,259,1],[34.07,19.31,28.98,418,514,1]],
+azan:[[-0.03,0.14,49.01,707,470,0],[-0.03,32.53,49.08,708,971,2],[38.79,33.08,56.43,814,919,3],[51.96,4.91,12.96,187,250,5],[62.5,3.67,37.5,541,272,1],[27.28,21.87,43.6,629,440,4]],
+urso:[[-0.04,0.14,50.12,717,725,0],[50.02,0.14,49.98,715,725,1],[0.17,50.24,52.36,749,544,2],[-0.04,53.43,68.58,981,612,3],[69.8,42.91,28.03,401,767,4]],
+labclinic:[[-0.02,0.0,33.34,481,482,0],[33.38,0.0,33.48,483,482,0],[66.83,0.0,33.0,476,482,0],[-0.02,33.39,33.34,481,482,0],[33.38,33.39,33.48,483,482,0],[66.83,33.39,33.0,476,482,0],[-0.02,66.78,33.34,481,481,0],[33.04,66.78,33.41,482,481,0],[66.48,66.78,33.34,481,481,0]],
+pegaso:[[-0.02,0.0,33.48,483,483,0],[33.38,0.0,33.55,484,483,0],[66.83,0.0,33.0,476,483,0],[-0.02,33.48,33.48,483,484,0],[33.38,33.47,33.55,484,484,0],[66.92,33.47,32.93,475,484,0],[-0.02,66.96,33.0,476,478,0],[33.03,66.96,33.14,478,478,0],[65.6,66.07,34.25,494,491,0]],
+estrella:[[-0.02,0.0,33.41,482,482,0],[33.07,0.0,33.48,483,482,0],[66.45,0.0,33.34,481,482,0],[-0.02,33.36,47.07,679,963,0],[46.53,33.36,53.31,769,963,0]],
+tartaleta:[[-0.02,0.0,33.28,480,480,0],[33.25,0.0,33.28,480,480,0],[66.58,0.0,33.28,480,480,0],[-0.02,33.16,33.34,481,603,0],[33.03,33.16,33.48,483,603,0],[66.49,33.16,33.34,481,603,0],[-0.02,74.91,20.1,290,363,0],[20.11,74.91,20.17,291,363,0],[40.3,74.91,20.24,292,363,0],[60.5,74.91,25.23,364,363,0],[85.75,74.91,14.07,203,363,0]],
+koi:[[-0.02,0.0,33.41,482,604,0],[33.42,0.01,33.28,480,599,0],[66.69,0.0,33.14,478,599,0],[-0.02,41.53,35.08,506,507,0],[34.9,41.5,35.22,508,508,0],[68.55,41.5,31.27,451,846,0],[-0.02,76.65,23.29,336,338,0],[23.29,76.65,23.36,337,338,0],[46.68,76.65,23.43,338,338,0]]};
+const T=['tartaleta','pegaso','koi','estrella','labclinic'],src=(k,j)=>`pz/${k}${j}.${T.includes(k)?'jpg':'webp'}`;
+const piezas=(k,tag,nom)=>Z[k].map(([x,y,w,a,b,c],j)=>{const h=w*b/a,t=T.includes(k),cx=x+w/2-50,cy=y+h/2-50,orilla=!t&&(x<.6||y<.6||x+w>99.4||y+h>99.2);
+return`<${tag} class="pz${t?' tl':''}" data-j="${j}" data-c="${c}" style="left:${x}%;top:${y}%;width:${w}%;--n:${j};--k:${orilla?0:t?3+j*5%8:6+j*7%13};--ix:${cx*2.2|0}%;--iy:${(cy*2.2|0)-30}%;--ir:${(j%2?1:-1)*(6+j*5%11)}deg;--ex:${(cx*.22).toFixed(1)}%;--ey:${(cy*.22).toFixed(1)}%" ${nom?`aria-label="${nom[c]}, ver de cerca"`:''}><img src="${src(k,j)}" width="${a}" height="${b}" alt="" draggable="false"></${tag}>`}).join('');
+const M=$('oz');let fija=null,turno=0,cur=null,alto=99;
+const sirve=p=>{const yo=++turno;cur=p;alto=99;$('ac').hidden=true;M.classList.remove('va','fo2');M.innerHTML=piezas(p[0],'button',p[4]);M.setAttribute('aria-label','Piezas de '+p[1]);
+const ya=()=>{if(yo==turno)M.classList.add('va')};
+Promise.all([...M.querySelectorAll('img')].map(i=>i.decode().catch(()=>0))).then(ya);setTimeout(ya,1500)};
+const N=P.length,G=360/N,W=$('rueda');let n=0;
+const by=k=>P.findIndex(p=>p[0]==k);
+W.innerHTML=P.map((p,i)=>`<button class="m" data-i="${i}" style="--a:${i*G}deg"><img src="img/${p[0]}-p.jpg" alt=""><span>${E(p[1])}</span></button>`).join('');
+const lum=h=>{const f=[1,3,5].map(i=>{const v=parseInt(h.substr(i,2),16)/255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4});return .2126*f[0]+.7152*f[1]+.0722*f[2]};
+const pon=m=>{n=m;const i=((n%N)+N)%N,p=P[i],r=document.documentElement.style;
+r.setProperty('--c',p[3]);r.setProperty('--i',1.05/(lum(p[3])+.05)<3.4?'#111':'#fff');
+W.style.transform=`rotate(${-n*G}deg)`;
+[...W.children].forEach((b,j)=>{const d=Math.min((j-i+N)%N,(i-j+N)%N);b.style.zIndex=20-d;b.tabIndex=d<5?0:-1;b.setAttribute('aria-pressed',!d)});
+$('ot').textContent=p[1];$('om').textContent=p[2];$('od').textContent=p[5]||'';$('od').hidden=!p[5];
+$('op').innerHTML=p[4].map((x,j)=>`<li><button data-j="${j}" aria-pressed="false">${x}</button></li>`).join('');
+fija=null;sirve(p)};
+const ir=j=>{const i=((n%N)+N)%N;let d=((j-i)%N+N)%N;if(d>N/2)d-=N;pon(n+d)};
+pon(0);
+// arrastrar las piezas
+let ar=null,frena=false;
+M.onpointerdown=e=>{const b=e.target.closest('.pz');frena=false;if(!b||e.button)return;ar={b,x:e.clientX,y:e.clientY,ox:parseFloat(b.style.getPropertyValue('--dx'))||0,oy:parseFloat(b.style.getPropertyValue('--dy'))||0}};
+addEventListener('pointermove',e=>{if(!ar)return;const b=ar.b,m=M.clientWidth,x=e.clientX-ar.x,y=e.clientY-ar.y;
+if(!frena){if(Math.hypot(x,y)<6)return;frena=true;b.classList.add('ag');b.style.zIndex=++alto;$('ac').hidden=false}
+const lim=(v,o,s)=>Math.max(-o-s/2,Math.min(m-o-s/2,v));
+b.style.setProperty('--dx',lim(ar.ox+x,b.offsetLeft,b.offsetWidth)+'px');b.style.setProperty('--dy',lim(ar.oy+y,b.offsetTop,b.offsetHeight)+'px')});
+const suelta=()=>{ar?.b.classList.remove('ag');ar=null};
+addEventListener('pointerup',suelta);addEventListener('pointercancel',suelta);
+$('ac').onclick=()=>{for(const b of M.children){b.style.removeProperty('--dx');b.style.removeProperty('--dy');b.style.zIndex=''}$('ac').hidden=true};
+// profundidad: sigue al cursor y, en el celular, al desplazamiento
+const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const mira=(u,v)=>{if(quieto||ar)return;M.style.setProperty('--u',u.toFixed(2));M.style.setProperty('--v',v.toFixed(2))};
+$('obra').addEventListener('pointermove',e=>{if(e.pointerType!='mouse')return;const r=M.getBoundingClientRect(),f=v=>Math.max(-1,Math.min(1,v));mira(-f((e.clientX-r.left)/r.width*2-1),-f((e.clientY-r.top)/r.height*2-1))});
+if(matchMedia('(hover:none)').matches){addEventListener('scroll',()=>{const r=M.getBoundingClientRect(),v=(r.top+r.height/2)/innerHeight*2-1;if(Math.abs(v)<1.6)mira(v*.5,v*1.3)},{passive:true})}
+// la lista señala sus piezas
+const senala=c=>{const s=[...M.children].filter(b=>b.dataset.c==c);M.classList.toggle('fo2',s.length>0&&s.length<M.children.length);for(const b of M.children)b.classList.toggle('si',b.dataset.c==c)};
+const L=$('op'),deja=()=>{if(fija==null)M.classList.remove('fo2');else senala(fija)};
+L.onpointerover=e=>{const b=e.target.closest('button');if(b&&e.pointerType=='mouse')senala(b.dataset.j)};
+L.onpointerleave=deja;
+L.onclick=e=>{const b=e.target.closest('button');if(!b)return;const on=b.getAttribute('aria-pressed')!='true';for(const x of L.querySelectorAll('button'))x.setAttribute('aria-pressed',on&&x==b);fija=on?b.dataset.j:null;deja();if(on&&innerWidth<=700)M.scrollIntoView({block:'nearest'})};
+// ver una pieza de cerca
+let zj=0;
+const cerca=j=>{const l=M.children.length;zj=(j+l)%l;$('zi').src=src(cur[0],zj);$('zi').alt=$('zt').textContent=cur[4][M.children[zj].dataset.c]+', '+cur[1];$('zn').hidden=l<2};
+M.onclick=e=>{const b=e.target.closest('.pz');if(!b||frena){frena=false;return}cerca(+b.dataset.j);$('dg').showModal()};
+$('za').onclick=()=>cerca(zj-1);$('zs').onclick=()=>cerca(zj+1);
+$('dg').onkeydown=e=>{if($('zn').hidden)return;if(e.key=='ArrowLeft')cerca(zj-1);if(e.key=='ArrowRight')cerca(zj+1)};
+let s=null,mov=false;
+W.onpointerdown=e=>{s={x:e.clientX,n};mov=false};
+addEventListener('pointermove',e=>{if(!s)return;const d=e.clientX-s.x;if(Math.abs(d)>7&&!mov){mov=true;W.classList.add('d')}
+if(mov){s.f=s.n-d/(W.firstChild.offsetHeight/.655*.3);W.style.transform=`rotate(${-s.f*G}deg)`}});
+const fin=()=>{if(s&&mov){W.classList.remove('d');pon(Math.round(s.f))}s=null};
+addEventListener('pointerup',fin);addEventListener('pointercancel',fin);
+W.onclick=e=>{const b=e.target.closest('.m');if(b&&!mov)ir(+b.dataset.i)};
+W.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();pon(n+d);W.children[((n%N)+N)%N].focus({preventScroll:true})}};
+$('pv').onclick=()=>pon(n-1);$('sg').onclick=()=>pon(n+1);
+$('vv').innerHTML=['cuates','amore','letters','roll'].map(k=>{const p=P[by(k)];return`<figure><button class="zo" data-z="${k}" data-t="${E(p[1])}, ${p[2]}" aria-label="Ver ${E(p[1])} en grande"><span class="mesa" style="display:block">${piezas(k,"span")}</span></button><figcaption><b>${E(p[1])}</b>${p[2].replace(' San Valentín','')}</figcaption></figure>`}).join('');
+if(matchMedia('(hover:none)').matches){const io=new IntersectionObserver(l=>l.forEach(x=>x.target.classList.toggle('ab',x.isIntersecting)),{rootMargin:'-30% 0px -30% 0px'});for(const b of document.querySelectorAll('.v .mesa'))io.observe(b)}
+$('t7').innerHTML=['papa','amore','cookie','magicos','healthy','letters','mamma'].map(k=>{const p=P[by(k)];return`<button class="zo" data-z="${k}" data-t="${p[1]}, ${p[2]}" aria-label="${p[1]}"><img src="img/${k}-p.jpg" loading="lazy" alt=""><span>${p[2].replace('Tartaleta, ','').replace(/^2026/,'Saludable 2026').replace(/^./,x=>x.toUpperCase())}</span></button>`}).join('');
+$('lg').innerHTML=[['trendy','Trendy Lover'],['aurea','Aurea, diseño y construcción'],['green','Green Style'],['tcad','TCAD, Templo Cristiano Asambleas de Dios'],['dulce','Dulce & Bonito'],['cw','Taller C&W'],['azan','Azán Costa Rica'],['leslys','Lesly’s'],['frecre','Frecre'],['rh','R&H, estudio de diseño'],['astra','Astra'],['tropi','Tropifresh']].map(([k,t])=>`<li><img src="img/l-${k}.png" loading="lazy" alt="Logotipo de ${E(t)}"></li>`).join('');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(!b)return;$('zn').hidden=true;$('zi').src=`img/${b.dataset.z}.jpg`;$('zi').alt=$('zt').textContent=b.dataset.t;$('dg').showModal()});
+$('zc').onclick=()=>$('dg').close();
+$('cp').onclick=async()=>{let t='Correo copiado';try{await navigator.clipboard.writeText('ruthh7953@gmail.com')}catch{t='Selecciónalo para copiar'}$('cp').textContent=t;setTimeout(()=>$('cp').textContent='Copiar correo',2200)};
+}
+</script>
 </body>
-
 </html>

@@ -14,3 +14,11 @@ El archivo principal de mi portafolio es:
 
 ```txt
 PORTAFOLIO RUTH 2026.pdf
+---
+
+## Sitio web
+
+- `index.html`: el sitio, con la rueda de color.
+- `img/`: portadas de cada proyecto, logotipos y fotos.
+- `pz/`: piezas sueltas de los mockups.
+- `anterior.html`: la versión anterior, con el visor de PDF y las animaciones.
